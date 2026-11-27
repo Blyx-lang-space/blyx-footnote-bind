@@ -1,0 +1,27 @@
+{
+  "footnote_bind_start": {
+    "prefix": "footnote_bind_start",
+    "body": "footnote_bind_start()",
+    "description": "Footnote Bind \u00b7 Resolve forward footnote references and block typesetting while the outstanding count is positive."
+  },
+  "footnote_bind_step": {
+    "prefix": "footnote_bind_step",
+    "body": "footnote_bind_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Footnote Bind \u00b7 Resolve forward footnote references and block typesetting while the outstanding count is positive."
+  },
+  "footnote_bind_command": {
+    "prefix": "footnote_bind_command",
+    "body": "footnote_bind_command(${1:snapshot})",
+    "description": "Footnote Bind \u00b7 Resolve forward footnote references and block typesetting while the outstanding count is positive."
+  },
+  "footnote_bind_replay": {
+    "prefix": "footnote_bind_replay",
+    "body": "footnote_bind_replay(${1:events}, ${2:values})",
+    "description": "Footnote Bind \u00b7 Resolve forward footnote references and block typesetting while the outstanding count is positive."
+  },
+  "Import footnote_bind": {
+    "prefix": "use_footnote_bind",
+    "body": "use vendor::footnote_bind::footnote_bind;",
+    "description": "Import the installed Footnote Bind module"
+  }
+}

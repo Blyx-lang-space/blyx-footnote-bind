@@ -1,0 +1,64 @@
+// Resolve forward footnote references and block typesetting while the outstanding count is positive.
+use std::cli;
+
+pub fn footnote_bind_start() -> vector { [0, 0, 0] }
+
+pub fn footnote_bind_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 4.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 6.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "start" {
+            return [1, 0.0, 1]; // begin_layout
+        }
+    }
+    // composing
+    if phase == 1.0 {
+        if event == "reference" && value>0.0 {
+            if saved > 9007199254740991.0 - value { return [phase, saved, 0]; }
+            return [1, saved+value, 2]; // add_unresolved
+        }
+        if event == "resolve" && value>0.0 && value<=saved {
+            return [1, saved-value, 3]; // bind_references
+        }
+        if event == "typeset" && saved==0.0 {
+            return [2, 0.0, 4]; // render_proof
+        }
+    }
+    // proof
+    if phase == 2.0 {
+        if event == "approve" {
+            return [3, 0.0, 5]; // export_pages
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn footnote_bind_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "begin_layout"; }
+    if action == 2.0 { return "add_unresolved"; }
+    if action == 3.0 { return "bind_references"; }
+    if action == 4.0 { return "render_proof"; }
+    if action == 5.0 { return "export_pages"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn footnote_bind_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = footnote_bind_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = footnote_bind_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}

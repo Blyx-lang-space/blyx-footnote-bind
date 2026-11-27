@@ -1,0 +1,6 @@
+begin_layout
+add_unresolved
+bind_references
+reject
+bind_references
+render_proof

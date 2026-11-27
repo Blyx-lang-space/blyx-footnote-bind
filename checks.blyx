@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::footnote_bind::footnote_bind;
+
+fn main() {
+    let mut state = footnote_bind_start();
+    state = footnote_bind_step(state, "start", 0.0);
+    println!(footnote_bind_command(state));
+    state = footnote_bind_step(state, "reference", 3.0);
+    println!(footnote_bind_command(state));
+    state = footnote_bind_step(state, "resolve", 2.0);
+    println!(footnote_bind_command(state));
+    state = footnote_bind_step(state, "typeset", 0.0);
+    println!(footnote_bind_command(state));
+    state = footnote_bind_step(state, "resolve", 1.0);
+    println!(footnote_bind_command(state));
+    state = footnote_bind_step(state, "typeset", 0.0);
+    println!(footnote_bind_command(state));
+    println!(len(footnote_bind_step([], "bad", 0.0)));
+    println!(footnote_bind_command(footnote_bind_step(footnote_bind_start(), "unrecognized", 0.0)));
+    println!(len(footnote_bind_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "start");
+    events = args_push(events, "reference");
+    events = args_push(events, "resolve");
+    events = args_push(events, "resolve");
+    events = args_push(events, "typeset");
+    println!(footnote_bind_command(footnote_bind_replay(events, [0, 3, 2, 1, 0])));
+    let branch_0 = footnote_bind_step([0, 0, 0], "start", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && footnote_bind_command(branch_0) == "begin_layout");
+    let branch_1 = footnote_bind_step([1, 0, 0], "reference", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && footnote_bind_command(branch_1) == "add_unresolved");
+    let branch_2 = footnote_bind_step([1, 1, 0], "resolve", 1.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && footnote_bind_command(branch_2) == "bind_references");
+    let branch_3 = footnote_bind_step([1, 0, 0], "typeset", 0.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && footnote_bind_command(branch_3) == "render_proof");
+    let branch_4 = footnote_bind_step([2, 0, 0], "approve", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && footnote_bind_command(branch_4) == "export_pages");
+}
