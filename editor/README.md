@@ -1,10 +1,12 @@
 # Footnote Bind
 
-![Package logo](https://github.com/Rahulchaube1/blyx-footnote-bind/raw/v0.1.1/editor/icon.png)
+![Eurasian blue tit](https://github.com/Rahulchaube1/blyx-footnote-bind/raw/v0.1.2/editor/icon.png)
 
 Resolve forward footnote references and block typesetting while the outstanding count is positive.
 
-Document production and accessibility · framework · 0.1.1
+Document production and accessibility · framework · 0.1.2
+
+Framework bird: Eurasian blue tit.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo footnote_bind@0.1.1
+nest demo footnote_bind@0.1.2
 blyxc native-run footnote_bind-demo/main.blyx
 ```
 
-Install with `nest add footnote_bind@0.1.1` and import `vendor::footnote_bind::footnote_bind`.
+Install with `nest add footnote_bind@0.1.2` and import `vendor::footnote_bind::footnote_bind`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 
