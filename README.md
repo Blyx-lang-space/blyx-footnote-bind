@@ -8,6 +8,9 @@ Document production and accessibility · framework · 0.1.2
 
 Framework bird: Eurasian blue tit.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-footnote-bind](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-footnote-bind.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-footnote-bind)
+
 ## Drive the workflow
 
 Start with `footnote_bind_start()`. For each event call `footnote_bind_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `footnote_bind_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
