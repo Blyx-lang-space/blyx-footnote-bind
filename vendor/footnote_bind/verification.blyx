@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use footnote_bind;
+
+pub fn footnote_bind_verify_install() -> i64 {
+    let mut state = footnote_bind_start();
+    state = footnote_bind_step(state, "start", 0.0);
+    if (footnote_bind_command(state)) != "begin_layout" { return 1; }
+    state = footnote_bind_step(state, "reference", 3.0);
+    if (footnote_bind_command(state)) != "add_unresolved" { return 2; }
+    state = footnote_bind_step(state, "resolve", 2.0);
+    if (footnote_bind_command(state)) != "bind_references" { return 3; }
+    state = footnote_bind_step(state, "typeset", 0.0);
+    if (footnote_bind_command(state)) != "reject" { return 4; }
+    state = footnote_bind_step(state, "resolve", 1.0);
+    if (footnote_bind_command(state)) != "bind_references" { return 5; }
+    state = footnote_bind_step(state, "typeset", 0.0);
+    if (footnote_bind_command(state)) != "render_proof" { return 6; }
+    if (len(footnote_bind_step([], "bad", 0.0))) != 0 { return 7; }
+    if (footnote_bind_command(footnote_bind_step(footnote_bind_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(footnote_bind_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "start");
+    events = args_push(events, "reference");
+    events = args_push(events, "resolve");
+    events = args_push(events, "resolve");
+    events = args_push(events, "typeset");
+    if (footnote_bind_command(footnote_bind_replay(events, [0, 3, 2, 1, 0]))) != "render_proof" { return 10; }
+    let branch_0 = footnote_bind_step([0, 0, 0], "start", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && footnote_bind_command(branch_0) == "begin_layout") != true { return 11; }
+    let branch_1 = footnote_bind_step([1, 0, 0], "reference", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && footnote_bind_command(branch_1) == "add_unresolved") != true { return 12; }
+    let branch_2 = footnote_bind_step([1, 1, 0], "resolve", 1.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && footnote_bind_command(branch_2) == "bind_references") != true { return 13; }
+    let branch_3 = footnote_bind_step([1, 0, 0], "typeset", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && footnote_bind_command(branch_3) == "render_proof") != true { return 14; }
+    let branch_4 = footnote_bind_step([2, 0, 0], "approve", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && footnote_bind_command(branch_4) == "export_pages") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn footnote_bind_check_name(code: i64) -> str {
+    if code == 1 { return "start 0.0: begin_layout"; }
+    if code == 2 { return "reference 3.0: add_unresolved"; }
+    if code == 3 { return "resolve 2.0: bind_references"; }
+    if code == 4 { return "typeset 0.0: reject"; }
+    if code == 5 { return "resolve 1.0: bind_references"; }
+    if code == 6 { return "typeset 0.0: render_proof"; }
+    if code == 7 { return "len(footnote_bind_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "footnote_bind_command(footnote_bind_step(footnote_bind_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(footnote_bind_replay(args_new(), [1]))"; }
+    if code == 10 { return "footnote_bind_command(footnote_bind_replay(events, [0, 3, 2, 1, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && footnote_bind_command(branch_0) == \"begin_layout\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && footnote_bind_command(branch_1) == \"add_unresolved\""; }
+    if code == 13 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && footnote_bind_command(branch_2) == \"bind_references\""; }
+    if code == 14 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && footnote_bind_command(branch_3) == \"render_proof\""; }
+    if code == 15 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && footnote_bind_command(branch_4) == \"export_pages\""; }
+    ""
+}
