@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use footnote_bind;
+
+fn main() {
+    let initial = footnote_bind_cursor();
+    let first = footnote_bind_replay_window(initial, 0, args_push(args_new(), "start"), [0.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "start"), "reference"), "resolve"), "resolve"), "typeset");
+    let values = [0.0, 3.0, 2.0, 1.0, 0.0];
+    let finished = footnote_bind_replay_window(first, 0, remaining, values);
+    let repeated = footnote_bind_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(footnote_bind_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
